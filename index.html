@@ -1,0 +1,2734 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#ff5a1f">
+
+<title>World Recipe Hub | 1000+ Recipes</title>
+
+<style>
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+}
+
+:root{
+    --orange:#ff5a1f;
+    --orange2:#ff7a18;
+    --dark:#171717;
+    --gray:#6b7280;
+    --light:#f7f7f8;
+    --white:#fff;
+    --border:#e7e7e7;
+    --green:#198754;
+}
+
+body{
+    font-family:Arial,Helvetica,sans-serif;
+    background:var(--light);
+    color:var(--dark);
+}
+
+button,input,select{
+    font:inherit;
+}
+
+button{
+    cursor:pointer;
+}
+
+/* ================= HEADER ================= */
+
+header{
+    height:70px;
+    background:white;
+    border-bottom:1px solid var(--border);
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:0 4%;
+    position:sticky;
+    top:0;
+    z-index:1000;
+}
+
+.logo{
+    display:flex;
+    align-items:center;
+    gap:9px;
+}
+
+.logoIcon{
+    font-size:37px;
+}
+
+.logoText{
+    font-size:21px;
+    font-weight:800;
+}
+
+.logoText span{
+    color:var(--orange);
+}
+
+.logoSub{
+    font-size:10px;
+    color:#777;
+}
+
+nav{
+    display:flex;
+    gap:23px;
+}
+
+nav a{
+    text-decoration:none;
+    color:#222;
+    font-size:13px;
+    font-weight:bold;
+}
+
+nav a:hover{
+    color:var(--orange);
+}
+
+.headerActions{
+    display:flex;
+    gap:8px;
+    align-items:center;
+}
+
+.iconBtn{
+    width:39px;
+    height:39px;
+    border:0;
+    border-radius:50%;
+    background:#f5f5f5;
+}
+
+.orangeBtn{
+    border:0;
+    background:var(--orange);
+    color:white;
+    padding:10px 15px;
+    border-radius:8px;
+    font-weight:bold;
+}
+
+.mobileMenu{
+    display:none;
+}
+
+/* ================= HERO ================= */
+
+.hero{
+    min-height:360px;
+    background:
+    linear-gradient(90deg,
+        rgba(0,0,0,.86),
+        rgba(0,0,0,.45),
+        rgba(0,0,0,.72)
+    ),
+    url("https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=1800&q=85");
+
+    background-size:cover;
+    background-position:center;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    color:white;
+    text-align:center;
+
+    padding:45px 20px;
+}
+
+.heroContent{
+    width:min(900px,100%);
+}
+
+.hero h1{
+    font-size:54px;
+    margin-bottom:10px;
+}
+
+.hero h1 span{
+    color:#ffad21;
+}
+
+.hero p{
+    font-size:19px;
+    margin-bottom:24px;
+}
+
+.heroBadges{
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:9px;
+    margin-bottom:20px;
+}
+
+.badge{
+    padding:8px 13px;
+    background:#ffffff22;
+    border:1px solid #ffffff44;
+    border-radius:8px;
+}
+
+.searchBox{
+    background:white;
+    max-width:760px;
+    margin:auto;
+    padding:6px;
+    border-radius:50px;
+    display:flex;
+}
+
+.searchBox input{
+    flex:1;
+    border:0;
+    outline:0;
+    padding:15px 20px;
+    border-radius:50px;
+}
+
+.searchBox button{
+    border:0;
+    background:var(--orange);
+    color:white;
+    padding:0 28px;
+    border-radius:40px;
+    font-weight:bold;
+}
+
+/* ================= CATEGORIES ================= */
+
+.categories{
+    background:white;
+    display:flex;
+    gap:12px;
+    padding:17px 4%;
+    overflow-x:auto;
+    border-bottom:1px solid var(--border);
+}
+
+.category{
+    min-width:100px;
+    height:80px;
+    border:1px solid var(--border);
+    background:white;
+    border-radius:14px;
+
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    gap:5px;
+
+    transition:.2s;
+}
+
+.category:hover,
+.category.active{
+    border-color:var(--orange);
+    background:#fff3ed;
+}
+
+.category img{
+    width:42px;
+    height:42px;
+    border-radius:50%;
+    object-fit:cover;
+}
+
+.category span{
+    font-size:11px;
+    font-weight:bold;
+}
+
+/* ================= MAIN ================= */
+
+.main{
+    max-width:1450px;
+    margin:auto;
+    padding:25px 3%;
+}
+
+.layout{
+    display:grid;
+    grid-template-columns:205px 1fr 210px;
+    gap:20px;
+}
+
+/* ================= SIDEBAR ================= */
+
+.sidebar,
+.rightBox{
+    background:white;
+    border:1px solid var(--border);
+    border-radius:14px;
+    padding:16px;
+    height:max-content;
+}
+
+.sidebar h3,
+.rightBox h3{
+    font-size:16px;
+    margin-bottom:12px;
+}
+
+.sideItem{
+    padding:9px 3px;
+    font-size:13px;
+    cursor:pointer;
+}
+
+.sideItem:hover{
+    color:var(--orange);
+}
+
+.filter{
+    display:flex;
+    gap:7px;
+    margin:9px 0;
+    font-size:12px;
+}
+
+/* ================= SECTION ================= */
+
+.sectionTitle{
+    display:flex;
+    justify-content:space-between;
+    align-items:end;
+    margin-bottom:15px;
+}
+
+.sectionTitle h2{
+    font-size:25px;
+}
+
+.sectionTitle p{
+    font-size:12px;
+    color:#777;
+    margin-top:4px;
+}
+
+.viewAll{
+    color:var(--orange);
+    font-weight:bold;
+    font-size:12px;
+}
+
+/* ================= RECIPE CARDS ================= */
+
+.recipeGrid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:15px;
+}
+
+.card{
+    background:white;
+    border:1px solid var(--border);
+    border-radius:13px;
+    overflow:hidden;
+    transition:.25s;
+    position:relative;
+}
+
+.card:hover{
+    transform:translateY(-4px);
+    box-shadow:0 10px 25px #00000018;
+}
+
+.cardImage{
+    height:170px;
+    position:relative;
+}
+
+.cardImage img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+.rating{
+    position:absolute;
+    bottom:8px;
+    left:8px;
+    background:#111d;
+    color:white;
+    padding:5px 8px;
+    border-radius:20px;
+    font-size:11px;
+    font-weight:bold;
+}
+
+.time{
+    position:absolute;
+    right:8px;
+    top:8px;
+    background:var(--orange);
+    color:white;
+    padding:5px 7px;
+    border-radius:7px;
+    font-size:10px;
+    font-weight:bold;
+}
+
+.favorite{
+    position:absolute;
+    right:8px;
+    top:43px;
+    width:31px;
+    height:31px;
+    border:0;
+    border-radius:50%;
+    background:white;
+    font-size:18px;
+}
+
+.favorite.active{
+    color:red;
+}
+
+.cardBody{
+    padding:12px;
+}
+
+.country{
+    color:var(--orange);
+    font-size:10px;
+    font-weight:bold;
+    margin-bottom:5px;
+}
+
+.card h3{
+    font-size:16px;
+    margin-bottom:5px;
+}
+
+.card p{
+    color:#777;
+    font-size:11px;
+    line-height:1.4;
+    min-height:32px;
+}
+
+.cardBottom{
+    display:flex;
+    justify-content:space-between;
+    margin-top:10px;
+    color:#777;
+    font-size:10px;
+}
+
+/* ================= RIGHT SIDEBAR ================= */
+
+.rightSidebar{
+    display:flex;
+    flex-direction:column;
+    gap:15px;
+}
+
+.dailyImage{
+    width:100%;
+    height:115px;
+    object-fit:cover;
+    border-radius:9px;
+}
+
+.dailyTitle{
+    font-weight:bold;
+    margin-top:8px;
+}
+
+.smallBtn{
+    width:100%;
+    border:0;
+    background:var(--orange);
+    color:white;
+    padding:9px;
+    border-radius:8px;
+    margin-top:9px;
+    font-weight:bold;
+}
+
+.countryRank{
+    display:flex;
+    justify-content:space-between;
+    padding:8px 0;
+    border-bottom:1px solid #eee;
+    font-size:12px;
+}
+
+/* ================= STATS ================= */
+
+.stats{
+    margin-top:30px;
+    background:#fff7f0;
+    border:1px solid #ffe2d2;
+    border-radius:14px;
+
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+}
+
+.stat{
+    text-align:center;
+    padding:20px;
+    border-right:1px solid #ffe2d2;
+}
+
+.stat:last-child{
+    border-right:0;
+}
+
+.stat strong{
+    display:block;
+    color:var(--orange);
+    font-size:24px;
+}
+
+.stat span{
+    color:#666;
+    font-size:11px;
+}
+
+/* ================= CUISINES ================= */
+
+.cuisineGrid{
+    display:grid;
+    grid-template-columns:repeat(5,1fr);
+    gap:12px;
+    margin-top:20px;
+}
+
+.cuisine{
+    height:120px;
+    border-radius:12px;
+    overflow:hidden;
+    position:relative;
+    cursor:pointer;
+}
+
+.cuisine img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    transition:.3s;
+}
+
+.cuisine:hover img{
+    transform:scale(1.08);
+}
+
+.cuisine div{
+    position:absolute;
+    left:0;
+    right:0;
+    bottom:0;
+    padding:25px 8px 9px;
+    color:white;
+    font-size:12px;
+    font-weight:bold;
+    background:linear-gradient(transparent,#000c);
+}
+
+/* ================= PAGINATION ================= */
+
+.pagination{
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:7px;
+    margin:28px 0;
+}
+
+.pageBtn{
+    width:38px;
+    height:38px;
+    border:1px solid var(--border);
+    background:white;
+    border-radius:8px;
+}
+
+.pageBtn.active{
+    background:var(--orange);
+    color:white;
+}
+
+/* ================= MODAL ================= */
+
+.modal{
+    position:fixed;
+    inset:0;
+    background:#000b;
+    display:none;
+    align-items:center;
+    justify-content:center;
+    padding:18px;
+    z-index:3000;
+}
+
+.modal.show{
+    display:flex;
+}
+
+.modalContent{
+    width:min(900px,100%);
+    max-height:92vh;
+    overflow:auto;
+    background:white;
+    border-radius:18px;
+    position:relative;
+}
+
+.close{
+    position:absolute;
+    right:14px;
+    top:14px;
+    width:40px;
+    height:40px;
+    border:0;
+    border-radius:50%;
+    background:white;
+    font-size:24px;
+    z-index:3;
+}
+
+.modalImage{
+    width:100%;
+    height:300px;
+    object-fit:cover;
+}
+
+.modalBody{
+    padding:25px;
+}
+
+.modalBody h2{
+    font-size:30px;
+    margin-bottom:5px;
+}
+
+.modalMeta{
+    display:flex;
+    gap:15px;
+    flex-wrap:wrap;
+    color:#666;
+    margin:13px 0 18px;
+}
+
+.description{
+    color:#666;
+    line-height:1.6;
+}
+
+/* ================= SERVINGS ================= */
+
+.servingsBox{
+    margin-top:22px;
+    padding:15px;
+    background:#fff7f0;
+    border:1px solid #ffe1d0;
+    border-radius:12px;
+
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:15px;
+    flex-wrap:wrap;
+}
+
+.servingsBox label{
+    font-weight:bold;
+}
+
+.servingControls{
+    display:flex;
+    align-items:center;
+    gap:8px;
+}
+
+.servingControls button{
+    width:34px;
+    height:34px;
+    border:0;
+    border-radius:7px;
+    background:var(--orange);
+    color:white;
+    font-weight:bold;
+}
+
+#servingCount{
+    width:50px;
+    text-align:center;
+    font-weight:bold;
+}
+
+.ingredients{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:8px;
+    margin-top:12px;
+}
+
+.ingredient{
+    background:#f6f6f6;
+    padding:10px;
+    border-radius:8px;
+    font-size:13px;
+}
+
+.ingredientAmount{
+    font-weight:bold;
+    color:var(--orange);
+}
+
+/* ================= STEPS ================= */
+
+.steps{
+    margin-top:13px;
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+}
+
+.step{
+    display:flex;
+    gap:12px;
+    padding:13px;
+    background:#f7f7f7;
+    border-radius:10px;
+}
+
+.stepNumber{
+    min-width:32px;
+    height:32px;
+    border-radius:50%;
+    background:var(--orange);
+    color:white;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    font-weight:bold;
+}
+
+.stepText{
+    line-height:1.5;
+    font-size:13px;
+}
+
+/* ================= YOUTUBE ================= */
+
+.youtubeButton{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+
+    margin-top:22px;
+
+    padding:12px 18px;
+    border-radius:9px;
+
+    background:#ff0000;
+    color:white;
+
+    text-decoration:none;
+    font-weight:bold;
+}
+
+.youtubeButton:hover{
+    background:#cc0000;
+}
+
+/* ================= NO RESULTS ================= */
+
+.noResults{
+    display:none;
+    text-align:center;
+    background:white;
+    padding:50px;
+    border-radius:14px;
+}
+
+/* ================= FOOTER ================= */
+
+footer{
+    margin-top:35px;
+    background:#171717;
+    color:white;
+    text-align:center;
+    padding:35px 20px;
+}
+
+footer h2 span{
+    color:var(--orange);
+}
+
+footer p{
+    color:#aaa;
+    font-size:12px;
+    margin-top:8px;
+}
+
+/* ================= MOBILE ================= */
+
+@media(max-width:1150px){
+
+    .layout{
+        grid-template-columns:180px 1fr;
+    }
+
+    .rightSidebar{
+        display:none;
+    }
+
+    .recipeGrid{
+        grid-template-columns:repeat(3,1fr);
+    }
+
+    nav{
+        gap:10px;
+    }
+}
+
+@media(max-width:800px){
+
+    header{
+        height:65px;
+    }
+
+    nav{
+        display:none;
+    }
+
+    .mobileMenu{
+        display:block;
+    }
+
+    .hero h1{
+        font-size:38px;
+    }
+
+    .layout{
+        grid-template-columns:1fr;
+    }
+
+    .leftSidebar{
+        display:none;
+    }
+
+    .recipeGrid{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .cuisineGrid{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .stats{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .stat{
+        border-bottom:1px solid #ffe2d2;
+    }
+}
+
+@media(max-width:500px){
+
+    .hero{
+        min-height:430px;
+    }
+
+    .hero h1{
+        font-size:31px;
+    }
+
+    .searchBox{
+        flex-direction:column;
+        border-radius:15px;
+    }
+
+    .searchBox button{
+        height:45px;
+    }
+
+    .recipeGrid{
+        grid-template-columns:1fr;
+    }
+
+    .cardImage{
+        height:220px;
+    }
+
+    .ingredients{
+        grid-template-columns:1fr;
+    }
+
+    .modalImage{
+        height:220px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- ==================================================
+HEADER
+================================================== -->
+
+<header>
+
+<div class="logo">
+
+    <div class="logoIcon">👨‍🍳</div>
+
+    <div>
+        <div class="logoText">
+            World <span>Recipe Hub</span>
+        </div>
+
+        <div class="logoSub">
+            Cook • Explore • Enjoy
+        </div>
+    </div>
+
+</div>
+
+<nav>
+
+<a href="#home">🏠 Home</a>
+<a href="#recipes">🍴 Recipes</a>
+<a href="#categories">▦ Categories</a>
+<a href="#countries">🌎 Countries</a>
+<a href="#planner">📅 Meal Planner</a>
+<a href="#tips">💡 Cooking Tips</a>
+
+</nav>
+
+<div class="headerActions">
+
+<button class="iconBtn" onclick="focusSearch()">🔍</button>
+
+<button class="iconBtn" onclick="showFavorites()">♡</button>
+
+<button class="orangeBtn" onclick="randomRecipe()">
+🎲 Random
+</button>
+
+<button class="iconBtn mobileMenu">
+☰
+</button>
+
+</div>
+
+</header>
+
+
+<!-- ==================================================
+HERO
+================================================== -->
+
+<section class="hero" id="home">
+
+<div class="heroContent">
+
+<h1>
+Cook the <span>World</span> at Home! ❤️
+</h1>
+
+<p>
+Discover delicious recipes from around the world
+</p>
+
+<div class="heroBadges">
+
+<div class="badge">🍴 1,000 Recipes</div>
+<div class="badge">🌎 50+ Countries</div>
+<div class="badge">👑 12 Cuisines</div>
+<div class="badge">📖 Step by Step</div>
+<div class="badge">👥 Serving Calculator</div>
+
+</div>
+
+<div class="searchBox">
+
+<input
+id="searchInput"
+placeholder="Search Biryani, Pasta, Pizza..."
+oninput="searchRecipes()"
+>
+
+<button onclick="searchRecipes()">
+🔍 Search
+</button>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- ==================================================
+CATEGORIES
+================================================== -->
+
+<div class="categories" id="categories">
+
+<button class="category active"
+onclick="filterCategory('All',this)">
+
+<img src="https://images.unsplash.com/photo-1515003197210-e0cd71810b5f?auto=format&fit=crop&w=100&q=80">
+
+<span>All</span>
+
+</button>
+
+
+<button class="category"
+onclick="filterCategory('Desi',this)">
+
+<img src="https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=100&q=80">
+
+<span>Desi</span>
+
+</button>
+
+
+<button class="category"
+onclick="filterCategory('Italian',this)">
+
+<img src="https://images.unsplash.com/photo-1551183053-bf91a1d81141?auto=format&fit=crop&w=100&q=80">
+
+<span>Italian</span>
+
+</button>
+
+
+<button class="category"
+onclick="filterCategory('Chinese',this)">
+
+<img src="https://images.unsplash.com/photo-1563245372-f21724e3856d?auto=format&fit=crop&w=100&q=80">
+
+<span>Chinese</span>
+
+</button>
+
+
+<button class="category"
+onclick="filterCategory('Indian',this)">
+
+<img src="https://images.unsplash.com/photo-1585937421612-70a008356fbe?auto=format&fit=crop&w=100&q=80">
+
+<span>Indian</span>
+
+</button>
+
+
+<button class="category"
+onclick="filterCategory('Pakistani',this)">
+
+<img src="https://images.unsplash.com/photo-1565557623262-b51c2513a641?auto=format&fit=crop&w=100&q=80">
+
+<span>Pakistani</span>
+
+</button>
+
+
+<button class="category"
+onclick="filterCategory('American',this)">
+
+<img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=100&q=80">
+
+<span>American</span>
+
+</button>
+
+
+<button class="category"
+onclick="filterCategory('Turkish',this)">
+
+<img src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=100&q=80">
+
+<span>Turkish</span>
+
+</button>
+
+
+<button class="category"
+onclick="filterCategory('Healthy',this)">
+
+<img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=100&q=80">
+
+<span>Healthy</span>
+
+</button>
+
+
+<button class="category"
+onclick="filterCategory('Breakfast',this)">
+
+<img src="https://images.unsplash.com/photo-1525351484163-7529414344d8?auto=format&fit=crop&w=100&q=80">
+
+<span>Breakfast</span>
+
+</button>
+
+</div>
+
+
+<!-- ==================================================
+MAIN
+================================================== -->
+
+<main class="main">
+
+<div class="layout">
+
+
+<!-- LEFT SIDEBAR -->
+
+<aside class="leftSidebar sidebar">
+
+<h3>🍽️ Browse by Meal</h3>
+
+<div class="sideItem"
+onclick="filterCategory('Breakfast')">
+🌅 Breakfast
+</div>
+
+<div class="sideItem"
+onclick="filterCategory('Lunch')">
+🍲 Lunch
+</div>
+
+<div class="sideItem"
+onclick="filterCategory('Dinner')">
+🍛 Dinner
+</div>
+
+<div class="sideItem"
+onclick="filterCategory('Snacks')">
+🍿 Snacks
+</div>
+
+<div class="sideItem"
+onclick="filterCategory('Desserts')">
+🍰 Desserts
+</div>
+
+<div class="sideItem"
+onclick="filterCategory('Drinks')">
+🥤 Drinks
+</div>
+
+<hr style="margin:15px 0;border:0;border-top:1px solid #eee">
+
+<h3>🔎 Filter</h3>
+
+<label class="filter">
+<input type="checkbox" id="quickFilter"
+onchange="applyFilters()">
+Under 30 Minutes
+</label>
+
+<label class="filter">
+<input type="checkbox" id="healthyFilter"
+onchange="applyFilters()">
+Healthy
+</label>
+
+</aside>
+
+
+<!-- CENTER -->
+
+<section id="recipes">
+
+<div class="sectionTitle">
+
+<div>
+
+<h2>🔥 Trending Recipes</h2>
+
+<p>
+Step-by-step recipes with ingredients
+</p>
+
+</div>
+
+<div
+class="viewAll"
+onclick="filterCategory('All')">
+
+View All →
+
+</div>
+
+</div>
+
+
+<div id="recipeGrid"
+class="recipeGrid">
+</div>
+
+
+<div id="noResults"
+class="noResults">
+
+<h2>😕 No recipes found</h2>
+
+<p>
+Try another recipe or category.
+</p>
+
+</div>
+
+
+<div id="pagination"
+class="pagination">
+</div>
+
+
+<!-- STATS -->
+
+<div class="stats">
+
+<div class="stat">
+<strong>1,000+</strong>
+<span>Recipes</span>
+</div>
+
+<div class="stat">
+<strong>50+</strong>
+<span>Countries</span>
+</div>
+
+<div class="stat">
+<strong>12</strong>
+<span>Cuisines</span>
+</div>
+
+<div class="stat">
+<strong>Daily</strong>
+<span>New Recipes</span>
+</div>
+
+</div>
+
+
+<!-- CUISINES -->
+
+<div style="margin-top:35px" id="countries">
+
+<div class="sectionTitle">
+
+<div>
+
+<h2>🌎 Explore Popular Cuisines</h2>
+
+<p>
+Discover food from around the world
+</p>
+
+</div>
+
+</div>
+
+
+<div class="cuisineGrid">
+
+<div class="cuisine"
+onclick="filterCategory('Indian')">
+
+<img src="https://images.unsplash.com/photo-1585937421612-70a008356fbe?auto=format&fit=crop&w=600&q=80">
+
+<div>🇮🇳 INDIAN</div>
+
+</div>
+
+
+<div class="cuisine"
+onclick="filterCategory('Italian')">
+
+<img src="https://images.unsplash.com/photo-1551183053-bf91a1d81141?auto=format&fit=crop&w=600&q=80">
+
+<div>🇮🇹 ITALIAN</div>
+
+</div>
+
+
+<div class="cuisine"
+onclick="filterCategory('Chinese')">
+
+<img src="https://images.unsplash.com/photo-1563245372-f21724e3856d?auto=format&fit=crop&w=600&q=80">
+
+<div>🇨🇳 CHINESE</div>
+
+</div>
+
+
+<div class="cuisine"
+onclick="filterCategory('Pakistani')">
+
+<img src="https://images.unsplash.com/photo-1565557623262-b51c2513a641?auto=format&fit=crop&w=600&q=80">
+
+<div>🇵🇰 PAKISTANI</div>
+
+</div>
+
+
+<div class="cuisine"
+onclick="filterCategory('American')">
+
+<img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=600&q=80">
+
+<div>🇺🇸 AMERICAN</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- RIGHT SIDEBAR -->
+
+<aside class="rightSidebar">
+
+<div class="rightBox">
+
+<h3>👑 Recipe of the Day</h3>
+
+<img
+id="dailyImage"
+class="dailyImage"
+>
+
+<div
+id="dailyTitle"
+class="dailyTitle">
+</div>
+
+<div style="font-size:11px;margin-top:5px">
+⭐ 4.9 · ⏱️ 45 min
+</div>
+
+<button
+class="smallBtn"
+onclick="openRecipe(dailyRecipe)">
+
+View Recipe
+
+</button>
+
+</div>
+
+
+<div class="rightBox">
+
+<h3>🌎 Top Countries</h3>
+
+<div class="countryRank">
+<span>🇵🇰 Pakistan</span>
+<b>220</b>
+</div>
+
+<div class="countryRank">
+<span>🇮🇳 India</span>
+<b>210</b>
+</div>
+
+<div class="countryRank">
+<span>🇮🇹 Italy</span>
+<b>150</b>
+</div>
+
+<div class="countryRank">
+<span>🇨🇳 China</span>
+<b>130</b>
+</div>
+
+<div class="countryRank">
+<span>🇹🇷 Turkey</span>
+<b>90</b>
+</div>
+
+</div>
+
+
+<div class="rightBox">
+
+<h3>🎲 Random Recipe</h3>
+
+<p style="font-size:12px;color:#777">
+Can't decide what to cook?
+</p>
+
+<button
+class="smallBtn"
+onclick="randomRecipe()">
+
+Surprise Me!
+
+</button>
+
+</div>
+
+</aside>
+
+</div>
+
+</main>
+
+
+<!-- ==================================================
+FOOTER
+================================================== -->
+
+<footer id="tips">
+
+<h2>
+World <span>Recipe Hub</span>
+</h2>
+
+<p>
+Cook • Explore • Enjoy
+</p>
+
+<p>
+© 2026 World Recipe Hub
+</p>
+
+</footer>
+
+
+<!-- ==================================================
+RECIPE MODAL
+================================================== -->
+
+<div
+class="modal"
+id="recipeModal">
+
+<div class="modalContent">
+
+<button
+class="close"
+onclick="closeModal()">
+×
+</button>
+
+
+<img
+id="modalImage"
+class="modalImage"
+>
+
+
+<div class="modalBody">
+
+<div
+id="modalCountry"
+class="country">
+</div>
+
+
+<h2 id="modalTitle"></h2>
+
+
+<div class="modalMeta">
+
+<span id="modalRating"></span>
+
+<span id="modalTime"></span>
+
+<span id="modalMeal"></span>
+
+</div>
+
+
+<p
+id="modalDescription"
+class="description">
+</p>
+
+
+<!-- SERVINGS -->
+
+<div class="servingsBox">
+
+<label>
+👥 How many people are eating?
+</label>
+
+
+<div class="servingControls">
+
+<button onclick="changeServings(-1)">
+−
+</button>
+
+<span id="servingCount">
+4
+</span>
+
+<button onclick="changeServings(1)">
++
+</button>
+
+</div>
+
+</div>
+
+
+<!-- INGREDIENTS -->
+
+<h3 style="margin-top:25px">
+🥕 Ingredients
+</h3>
+
+
+<div
+id="ingredients"
+class="ingredients">
+</div>
+
+
+<!-- STEPS -->
+
+<h3 style="margin-top:25px">
+👨‍🍳 Step-by-Step Instructions
+</h3>
+
+
+<div
+id="steps"
+class="steps">
+</div>
+
+
+<!-- YOUTUBE -->
+
+<a
+id="youtubeButton"
+class="youtubeButton"
+target="_blank"
+rel="noopener">
+
+▶️ Watch Recipe on YouTube
+
+</a>
+
+
+</div>
+
+</div>
+
+</div>
+
+
+<script>
+
+/* =====================================================
+RECIPE DATABASE
+===================================================== */
+
+const baseRecipes = [
+
+{
+name:"Chicken Biryani",
+country:"Pakistan",
+category:"Pakistani",
+meal:"Dinner",
+time:45,
+rating:4.9,
+
+image:
+"https://images.unsplash.com/photo-1563379091339-03246963d96c?auto=format&fit=crop&w=900&q=80",
+
+description:
+"Fragrant basmati rice cooked with spiced chicken, herbs and aromatic seasonings.",
+
+servings:4,
+
+ingredients:[
+{item:"Basmati rice",amount:500,unit:"g"},
+{item:"Chicken",amount:700,unit:"g"},
+{item:"Yogurt",amount:200,unit:"g"},
+{item:"Onion",amount:2,unit:"pcs"},
+{item:"Tomatoes",amount:3,unit:"pcs"},
+{item:"Biryani spices",amount:2,unit:"tbsp"},
+{item:"Mint leaves",amount:20,unit:"g"}
+],
+
+steps:[
+"Wash and soak the basmati rice.",
+"Cook sliced onions until golden.",
+"Add chicken, tomatoes, yogurt and spices.",
+"Cook the chicken until tender.",
+"Partially cook the rice separately.",
+"Layer the rice over the chicken mixture.",
+"Cover and cook on low heat until the rice is fluffy.",
+"Serve hot with raita or salad."
+]
+
+},
+
+
+{
+name:"Butter Chicken",
+country:"India",
+category:"Indian",
+meal:"Dinner",
+time:40,
+rating:4.9,
+
+image:
+"https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?auto=format&fit=crop&w=900&q=80",
+
+description:
+"Creamy Indian chicken curry prepared with tomatoes, butter and aromatic spices.",
+
+servings:4,
+
+ingredients:[
+{item:"Chicken",amount:700,unit:"g"},
+{item:"Tomatoes",amount:500,unit:"g"},
+{item:"Butter",amount:50,unit:"g"},
+{item:"Cream",amount:150,unit:"ml"},
+{item:"Garam masala",amount:1,unit:"tbsp"},
+{item:"Garlic",amount:4,unit:"cloves"},
+{item:"Ginger",amount:20,unit:"g"}
+],
+
+steps:[
+"Cut the chicken into medium pieces.",
+"Season the chicken with spices.",
+"Cook the chicken until lightly browned.",
+"Prepare the tomato and butter sauce.",
+"Blend the sauce until smooth.",
+"Add cream and garam masala.",
+"Return the chicken to the sauce.",
+"Simmer and serve with rice or naan."
+]
+
+},
+
+
+{
+name:"Pizza Margherita",
+country:"Italy",
+category:"Italian",
+meal:"Dinner",
+time:25,
+rating:4.8,
+
+image:
+"https://images.unsplash.com/photo-1574071318508-1cdbab80d002?auto=format&fit=crop&w=900&q=80",
+
+description:
+"Classic Italian pizza topped with tomato sauce, mozzarella and fresh basil.",
+
+servings:4,
+
+ingredients:[
+{item:"Pizza dough",amount:500,unit:"g"},
+{item:"Tomato sauce",amount:200,unit:"g"},
+{item:"Mozzarella",amount:250,unit:"g"},
+{item:"Fresh basil",amount:15,unit:"g"},
+{item:"Olive oil",amount:1,unit:"tbsp"}
+],
+
+steps:[
+"Prepare or roll out the pizza dough.",
+"Spread tomato sauce over the dough.",
+"Add mozzarella evenly.",
+"Add fresh basil.",
+"Drizzle with olive oil.",
+"Bake in a very hot oven until the crust is golden.",
+"Slice and serve immediately."
+]
+
+},
+
+
+{
+name:"Pasta Alfredo",
+country:"Italy",
+category:"Italian",
+meal:"Dinner",
+time:20,
+rating:4.7,
+
+image:
+"https://images.unsplash.com/photo-1645112411341-6c4fd023714a?auto=format&fit=crop&w=900&q=80",
+
+description:
+"Rich and creamy pasta with Parmesan cheese and butter.",
+
+servings:4,
+
+ingredients:[
+{item:"Fettuccine",amount:400,unit:"g"},
+{item:"Butter",amount:50,unit:"g"},
+{item:"Cream",amount:250,unit:"ml"},
+{item:"Parmesan cheese",amount:100,unit:"g"},
+{item:"Garlic",amount:2,unit:"cloves"},
+{item:"Black pepper",amount:1,unit:"tsp"}
+],
+
+steps:[
+"Boil the pasta until tender.",
+"Melt butter in a pan.",
+"Add garlic and cook briefly.",
+"Add cream and bring it to a gentle simmer.",
+"Add Parmesan cheese.",
+"Toss the pasta through the sauce.",
+"Season with black pepper and serve."
+]
+
+},
+
+
+{
+name:"Chocolate Lava Cake",
+country:"France",
+category:"Desserts",
+meal:"Desserts",
+time:20,
+rating:4.9,
+
+image:
+"https://images.unsplash.com/photo-1606313564200-e75d5e30476f?auto=format&fit=crop&w=900&q=80",
+
+description:
+"Warm chocolate cake with a soft chocolate center.",
+
+servings:4,
+
+ingredients:[
+{item:"Dark chocolate",amount:150,unit:"g"},
+{item:"Butter",amount:100,unit:"g"},
+{item:"Eggs",amount:3,unit:"pcs"},
+{item:"Flour",amount:50,unit:"g"},
+{item:"Sugar",amount:80,unit:"g"},
+{item:"Cocoa powder",amount:1,unit:"tbsp"}
+],
+
+steps:[
+"Melt chocolate and butter together.",
+"Whisk eggs and sugar.",
+"Combine the chocolate mixture with the eggs.",
+"Fold in flour and cocoa powder.",
+"Pour the mixture into greased molds.",
+"Bake briefly until the outside is cooked but the center remains soft.",
+"Rest for a minute and serve."
+]
+
+},
+
+
+{
+name:"Greek Salad",
+country:"Greece",
+category:"Healthy",
+meal:"Lunch",
+time:15,
+rating:4.7,
+
+image:
+"https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=900&q=80",
+
+description:
+"Fresh Mediterranean salad made with vegetables, feta and olives.",
+
+servings:4,
+
+ingredients:[
+{item:"Cucumber",amount:2,unit:"pcs"},
+{item:"Tomatoes",amount:3,unit:"pcs"},
+{item:"Olives",amount:100,unit:"g"},
+{item:"Feta cheese",amount:150,unit:"g"},
+{item:"Red onion",amount:1,unit:"pcs"},
+{item:"Olive oil",amount:3,unit:"tbsp"}
+],
+
+steps:[
+"Wash and chop the vegetables.",
+"Slice the red onion.",
+"Add cucumber and tomatoes to a bowl.",
+"Add olives and feta cheese.",
+"Drizzle with olive oil.",
+"Season to taste.",
+"Toss gently and serve."
+]
+
+},
+
+
+{
+name:"Fluffy Pancakes",
+country:"USA",
+category:"American",
+meal:"Breakfast",
+time:15,
+rating:4.7,
+
+image:
+"https://images.unsplash.com/photo-1528207776546-365bb710ee93?auto=format&fit=crop&w=900&q=80",
+
+description:
+"Soft fluffy pancakes perfect for breakfast.",
+
+servings:4,
+
+ingredients:[
+{item:"Flour",amount:250,unit:"g"},
+{item:"Milk",amount:300,unit:"ml"},
+{item:"Egg",amount:2,unit:"pcs"},
+{item:"Sugar",amount:30,unit:"g"},
+{item:"Baking powder",amount:2,unit:"tsp"},
+{item:"Butter",amount:30,unit:"g"}
+],
+
+steps:[
+"Mix flour, sugar and baking powder.",
+"Whisk milk and eggs together.",
+"Combine wet and dry ingredients.",
+"Do not overmix the batter.",
+"Heat a lightly buttered pan.",
+"Cook pancakes on both sides until golden.",
+"Serve with fruit or syrup."
+]
+
+},
+
+
+{
+name:"Vegetable Fried Rice",
+country:"China",
+category:"Chinese",
+meal:"Lunch",
+time:20,
+rating:4.6,
+
+image:
+"https://images.unsplash.com/photo-1603133872878-684f208fb84b?auto=format&fit=crop&w=900&q=80",
+
+description:
+"Quick fried rice packed with colorful vegetables.",
+
+servings:4,
+
+ingredients:[
+{item:"Cooked rice",amount:500,unit:"g"},
+{item:"Carrot",amount:1,unit:"pcs"},
+{item:"Peas",amount:100,unit:"g"},
+{item:"Capsicum",amount:1,unit:"pcs"},
+{item:"Soy sauce",amount:2,unit:"tbsp"},
+{item:"Spring onion",amount:3,unit:"pcs"}
+],
+
+steps:[
+"Prepare cooked and cooled rice.",
+"Heat oil in a wok or pan.",
+"Stir-fry the vegetables.",
+"Add the cooked rice.",
+"Add soy sauce.",
+"Toss everything over high heat.",
+"Add spring onions and serve."
+]
+
+},
+
+
+{
+name:"Mutton Karahi",
+country:"Pakistan",
+category:"Pakistani",
+meal:"Dinner",
+time:35,
+rating:4.9,
+
+image:
+"https://images.unsplash.com/photo-1601050690117-94f5f6fa8bd7?auto=format&fit=crop&w=900&q=80",
+
+description:
+"Spicy Pakistani-style meat curry prepared with tomatoes and herbs.",
+
+servings:4,
+
+ingredients:[
+{item:"Mutton",amount:700,unit:"g"},
+{item:"Tomatoes",amount:500,unit:"g"},
+{item:"Ginger",amount:25,unit:"g"},
+{item:"Garlic",amount:5,unit:"cloves"},
+{item:"Green chilies",amount:4,unit:"pcs"},
+{item:"Coriander",amount:20,unit:"g"},
+{item:"Karahi spices",amount:2,unit:"tbsp"}
+],
+
+steps:[
+"Heat oil and brown the mutton.",
+"Add ginger and garlic.",
+"Add tomatoes and spices.",
+"Cook until the tomatoes soften.",
+"Add a little water if needed.",
+"Cook until the meat becomes tender.",
+"Add green chilies.",
+"Finish with fresh coriander."
+]
+
+}
+
+];
+
+
+/* =====================================================
+CREATE 1000 RECIPES
+===================================================== */
+
+const prefixes=[
+"Classic",
+"Spicy",
+"Traditional",
+"Homestyle",
+"Easy",
+"Quick",
+"Creamy",
+"Crispy",
+"Special",
+"Golden",
+"Fresh",
+"Chef's",
+"Family",
+"Delicious",
+"Authentic",
+"Healthy",
+"Simple",
+"Royal",
+"Street Style",
+"Weekend"
+];
+
+let recipes=[];
+
+for(let i=0;i<1000;i++){
+
+    const base=
+        baseRecipes[i % baseRecipes.length];
+
+    const prefix=
+        prefixes[
+            Math.floor(i/baseRecipes.length)
+            % prefixes.length
+        ];
+
+    const recipe={
+        ...base,
+
+        id:i+1,
+
+        name:
+            i<baseRecipes.length
+            ? base.name
+            : prefix+" "+base.name,
+
+        ingredients:
+            base.ingredients.map(x=>({...x})),
+
+        steps:
+            [...base.steps],
+
+        rating:
+            Math.min(
+                5,
+                Math.max(
+                    4,
+                    Number(
+                        (
+                            base.rating+
+                            ((i%5)-2)*0.05
+                        ).toFixed(1)
+                    )
+                )
+            ),
+
+        time:
+            Math.max(
+                10,
+                base.time+((i%7)-3)*2
+            )
+    };
+
+    recipes.push(recipe);
+}
+
+
+/* =====================================================
+STATE
+===================================================== */
+
+let currentCategory="All";
+
+let currentPage=1;
+
+const perPage=12;
+
+let selectedRecipe=null;
+
+let currentServings=4;
+
+let favorites=
+    JSON.parse(
+        localStorage.getItem("recipeFavorites") || "[]"
+    );
+
+
+/* =====================================================
+YOUTUBE LINK
+===================================================== */
+
+function youtubeLink(recipe){
+
+    const query=
+        encodeURIComponent(
+            recipe.name+" recipe"
+        );
+
+    return:
+        "https://www.youtube.com/results?search_query="
+        +query;
+
+}
+
+
+/* =====================================================
+FILTERED RECIPES
+===================================================== */
+
+function getFilteredRecipes(){
+
+    const search=
+        document
+        .getElementById("searchInput")
+        .value
+        .toLowerCase()
+        .trim();
+
+    const quick=
+        document.getElementById("quickFilter")?.checked;
+
+    const healthy=
+        document.getElementById("healthyFilter")?.checked;
+
+    return recipes.filter(recipe=>{
+
+        const categoryMatch=
+            currentCategory==="All" ||
+            recipe.category===currentCategory ||
+            recipe.meal===currentCategory ||
+            recipe.country===currentCategory;
+
+        const searchMatch=
+            !search ||
+            recipe.name.toLowerCase().includes(search) ||
+            recipe.country.toLowerCase().includes(search) ||
+            recipe.category.toLowerCase().includes(search) ||
+            recipe.meal.toLowerCase().includes(search);
+
+        const quickMatch=
+            !quick ||
+            recipe.time<=30;
+
+        const healthyMatch=
+            !healthy ||
+            recipe.category==="Healthy";
+
+        return
+            categoryMatch &&
+            searchMatch &&
+            quickMatch &&
+            healthyMatch;
+
+    });
+
+}
+
+
+/* =====================================================
+DISPLAY
+===================================================== */
+
+function displayRecipes(){
+
+    const grid=
+        document.getElementById("recipeGrid");
+
+    const noResults=
+        document.getElementById("noResults");
+
+    const pagination=
+        document.getElementById("pagination");
+
+    const filtered=
+        getFilteredRecipes();
+
+    const totalPages=
+        Math.ceil(filtered.length/perPage);
+
+    if(currentPage>totalPages){
+        currentPage=1;
+    }
+
+    const start=
+        (currentPage-1)*perPage;
+
+    const pageRecipes=
+        filtered.slice(
+            start,
+            start+perPage
+        );
+
+    grid.innerHTML="";
+
+    if(pageRecipes.length===0){
+
+        noResults.style.display="block";
+
+        pagination.innerHTML="";
+
+        return;
+    }
+
+    noResults.style.display="none";
+
+
+    pageRecipes.forEach(recipe=>{
+
+        const fav=
+            favorites.includes(recipe.id);
+
+        const card=
+            document.createElement("article");
+
+        card.className="card";
+
+        card.innerHTML=`
+
+<div class="cardImage">
+
+<img
+src="${recipe.image}"
+alt="${recipe.name}"
+loading="lazy"
+>
+
+<div class="rating">
+⭐ ${recipe.rating}
+</div>
+
+<div class="time">
+⏱️ ${recipe.time} min
+</div>
+
+<button
+class="favorite ${fav?'active':''}"
+onclick="toggleFavorite(event,${recipe.id})">
+
+${fav?'♥':'♡'}
+
+</button>
+
+</div>
+
+
+<div class="cardBody">
+
+<div class="country">
+${recipe.country}
+</div>
+
+<h3>
+${recipe.name}
+</h3>
+
+<p>
+${recipe.description}
+</p>
+
+<div class="cardBottom">
+
+<span>
+👥 ${recipe.servings} people
+</span>
+
+<span>
+❤️ ${Math.floor(recipe.rating*1000)}
+</span>
+
+</div>
+
+</div>
+`;
+
+        card.onclick=function(e){
+
+            if(
+                e.target.closest(".favorite")
+            ){
+                return;
+            }
+
+            openRecipe(recipe);
+
+        };
+
+        grid.appendChild(card);
+
+    });
+
+
+    createPagination(totalPages);
+
+}
+
+
+/* =====================================================
+PAGINATION
+===================================================== */
+
+function createPagination(totalPages){
+
+    const pagination=
+        document.getElementById("pagination");
+
+    pagination.innerHTML="";
+
+    if(totalPages<=1){
+        return;
+    }
+
+    const max=
+        Math.min(totalPages,10);
+
+    for(let i=1;i<=max;i++){
+
+        const btn=
+            document.createElement("button");
+
+        btn.className=
+            "pageBtn "+
+            (i===currentPage?"active":"");
+
+        btn.textContent=i;
+
+        btn.onclick=()=>{
+
+            currentPage=i;
+
+            displayRecipes();
+
+            window.scrollTo({
+                top:
+                document
+                .getElementById("recipes")
+                .offsetTop-80,
+
+                behavior:"smooth"
+            });
+
+        };
+
+        pagination.appendChild(btn);
+
+    }
+
+}
+
+
+/* =====================================================
+SEARCH
+===================================================== */
+
+function searchRecipes(){
+
+    currentPage=1;
+
+    displayRecipes();
+
+}
+
+
+function focusSearch(){
+
+    document
+    .getElementById("searchInput")
+    .focus();
+
+}
+
+
+/* =====================================================
+CATEGORY
+===================================================== */
+
+function filterCategory(category,element){
+
+    currentCategory=category;
+
+    currentPage=1;
+
+    document
+    .querySelectorAll(".category")
+    .forEach(x=>{
+        x.classList.remove("active");
+    });
+
+    if(element){
+        element.classList.add("active");
+    }
+
+    displayRecipes();
+
+}
+
+
+/* =====================================================
+FAVORITES
+===================================================== */
+
+function toggleFavorite(event,id){
+
+    event.stopPropagation();
+
+    if(
+        favorites.includes(id)
+    ){
+
+        favorites=
+            favorites.filter(x=>x!==id);
+
+    }else{
+
+        favorites.push(id);
+
+    }
+
+    localStorage.setItem(
+        "recipeFavorites",
+        JSON.stringify(favorites)
+    );
+
+    displayRecipes();
+
+}
+
+
+function showFavorites(){
+
+    const favRecipes=
+        recipes.filter(
+            r=>favorites.includes(r.id)
+        );
+
+    if(favRecipes.length===0){
+
+        alert(
+            "❤️ You haven't saved any recipes yet."
+        );
+
+        return;
+    }
+
+    const grid=
+        document.getElementById("recipeGrid");
+
+    grid.innerHTML="";
+
+    favRecipes.forEach(recipe=>{
+
+        const card=
+            document.createElement("article");
+
+        card.className="card";
+
+        card.innerHTML=`
+
+<div class="cardImage">
+
+<img src="${recipe.image}">
+
+<div class="rating">
+⭐ ${recipe.rating}
+</div>
+
+<div class="time">
+⏱️ ${recipe.time} min
+</div>
+
+<button
+class="favorite active"
+onclick="toggleFavorite(event,${recipe.id})">
+
+♥
+
+</button>
+
+</div>
+
+<div class="cardBody">
+
+<div class="country">
+${recipe.country}
+</div>
+
+<h3>${recipe.name}</h3>
+
+<p>${recipe.description}</p>
+
+</div>
+`;
+
+        card.onclick=()=>openRecipe(recipe);
+
+        grid.appendChild(card);
+
+    });
+
+    document
+    .getElementById("pagination")
+    .innerHTML="";
+
+}
+
+
+/* =====================================================
+RANDOM
+===================================================== */
+
+function randomRecipe(){
+
+    const recipe=
+        recipes[
+            Math.floor(
+                Math.random()*recipes.length
+            )
+        ];
+
+    openRecipe(recipe);
+
+}
+
+
+/* =====================================================
+OPEN RECIPE
+===================================================== */
+
+function openRecipe(recipe){
+
+    selectedRecipe=recipe;
+
+    currentServings=recipe.servings;
+
+    document
+    .getElementById("modalImage")
+    .src=recipe.image;
+
+    document
+    .getElementById("modalCountry")
+    .textContent=
+        recipe.country+
+        " • "+
+        recipe.category;
+
+    document
+    .getElementById("modalTitle")
+    .textContent=
+        recipe.name;
+
+    document
+    .getElementById("modalRating")
+    .textContent=
+        "⭐ "+recipe.rating;
+
+    document
+    .getElementById("modalTime")
+    .textContent=
+        "⏱️ "+recipe.time+" minutes";
+
+    document
+    .getElementById("modalMeal")
+    .textContent=
+        "🍽️ "+recipe.meal;
+
+    document
+    .getElementById("modalDescription")
+    .textContent=
+        recipe.description;
+
+    document
+    .getElementById("servingCount")
+    .textContent=
+        currentServings;
+
+
+    /* YOUTUBE */
+
+    document
+    .getElementById("youtubeButton")
+    .href=
+        youtubeLink(recipe);
+
+
+    renderIngredients();
+
+    renderSteps();
+
+
+    document
+    .getElementById("recipeModal")
+    .classList.add("show");
+
+    document.body.style.overflow="hidden";
+
+}
+
+
+/* =====================================================
+SERVINGS
+===================================================== */
+
+function changeServings(change){
+
+    if(!selectedRecipe){
+        return;
+    }
+
+    currentServings+=change;
+
+    if(currentServings<1){
+        currentServings=1;
+    }
+
+    if(currentServings>50){
+        currentServings=50;
+    }
+
+    document
+    .getElementById("servingCount")
+    .textContent=
+        currentServings;
+
+    renderIngredients();
+
+}
+
+
+/* =====================================================
+INGREDIENT SCALING
+===================================================== */
+
+function formatAmount(number){
+
+    if(Number.isInteger(number)){
+        return number;
+    }
+
+    return Number(
+        number.toFixed(2)
+    );
+
+}
+
+
+function renderIngredients(){
+
+    const box=
+        document.getElementById("ingredients");
+
+    box.innerHTML="";
+
+    if(!selectedRecipe){
+        return;
+    }
+
+    const multiplier=
+        currentServings/
+        selectedRecipe.servings;
+
+    selectedRecipe.ingredients.forEach(ingredient=>{
+
+        const amount=
+            formatAmount(
+                ingredient.amount*
+                multiplier
+            );
+
+        const div=
+            document.createElement("div");
+
+        div.className="ingredient";
+
+        div.innerHTML=`
+
+<span class="ingredientAmount">
+${amount} ${ingredient.unit}
+</span>
+
+ ${ingredient.item}
+
+`;
+
+        box.appendChild(div);
+
+    });
+
+}
+
+
+/* =====================================================
+STEPS
+===================================================== */
+
+function renderSteps(){
+
+    const box=
+        document.getElementById("steps");
+
+    box.innerHTML="";
+
+    if(!selectedRecipe){
+        return;
+    }
+
+    selectedRecipe.steps.forEach(
+        (step,index)=>{
+
+            const div=
+                document.createElement("div");
+
+            div.className="step";
+
+            div.innerHTML=`
+
+<div class="stepNumber">
+${index+1}
+</div>
+
+<div class="stepText">
+${step}
+</div>
+
+`;
+
+            box.appendChild(div);
+
+        }
+    );
+
+}
+
+
+/* =====================================================
+CLOSE MODAL
+===================================================== */
+
+function closeModal(){
+
+    document
+    .getElementById("recipeModal")
+    .classList.remove("show");
+
+    document.body.style.overflow="";
+
+}
+
+
+document
+.getElementById("recipeModal")
+.addEventListener(
+    "click",
+    function(e){
+
+        if(e.target===this){
+            closeModal();
+        }
+
+    }
+);
+
+
+/* =====================================================
+DAILY RECIPE
+===================================================== */
+
+const today=
+    new Date().getDate()
+    %recipes.length;
+
+const dailyRecipe=
+    recipes[today];
+
+document
+.getElementById("dailyImage")
+.src=
+    dailyRecipe.image;
+
+document
+.getElementById("dailyTitle")
+.textContent=
+    dailyRecipe.name;
+
+
+/* =====================================================
+KEYBOARD
+===================================================== */
+
+document.addEventListener(
+    "keydown",
+    function(e){
+
+        if(
+            e.key==="/" &&
+            document.activeElement.tagName!=="INPUT"
+        ){
+
+            e.preventDefault();
+
+            focusSearch();
+
+        }
+
+        if(e.key==="Escape"){
+            closeModal();
+        }
+
+    }
+);
+
+
+/* =====================================================
+START WEBSITE
+===================================================== */
+
+displayRecipes();
+
+</script>
+
+</body>
+</html>
